@@ -1,0 +1,623 @@
+{
+  "config": {
+    "seed": 7,
+    "start_date": "2025-01-06",
+    "n_days": 140,
+    "slots_per_day": 96,
+    "train_days": 98,
+    "val_days": 14,
+    "service_start_slot": 20,
+    "quantiles": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "demand_scale": 4.0,
+    "hidden": 48,
+    "node_emb": 8,
+    "cheb_k": 3,
+    "dropout": 0.1,
+    "epochs": 40,
+    "batch_size": 32,
+    "lr": 0.002,
+    "weight_decay": 0.0001,
+    "patience": 7,
+    "train_stride": 4,
+    "lgbm_rounds": 400,
+    "lgbm_lr": 0.05,
+    "lgbm_leaves": 63,
+    "capacity": 70,
+    "fleet_per_line": 12,
+    "speed_kmh": 18.0,
+    "layover_min": 5.0,
+    "base_headway_min": 12.0,
+    "min_trips_per_hour": 3,
+    "plan_quantile": 0.9,
+    "target_load_factor": 0.85,
+    "sim_days": 28,
+    "out_dir": "outputs",
+    "report_dir": "reports",
+    "device": "cpu"
+  },
+  "forecast_metrics": {
+    "Seasonal naive": {
+      "MAE": 6.473659038543701,
+      "RMSE": 11.755892753601074,
+      "WAPE_%": 50.5350341796875,
+      "Pinball": 2.2434992351937337,
+      "Coverage80_%": 77.44233895549685,
+      "Peak_MAE": 10.570570945739746
+    },
+    "LightGBM": {
+      "MAE": 4.496564865112305,
+      "RMSE": 8.061071395874023,
+      "WAPE_%": 35.10133361816406,
+      "Pinball": 1.4301881345409182,
+      "Coverage80_%": 78.12817516764885,
+      "Peak_MAE": 7.55478572845459
+    },
+    "STGCN": {
+      "MAE": 4.5091352462768555,
+      "RMSE": 7.8079938888549805,
+      "WAPE_%": 35.199462890625,
+      "Pinball": 1.4243678143446934,
+      "Coverage80_%": 78.04308067465962,
+      "Peak_MAE": 7.7444071769714355
+    }
+  },
+  "simulation": {
+    "Uniform timetable": {
+      "passengers": 1008576,
+      "mean_wait_min": 10.131320911408968,
+      "p95_wait_min": 36.15511567422235,
+      "left_behind_%": 8.630187511897963,
+      "unserved": 932,
+      "crowded_trips_%": 18.026315789473685,
+      "mean_peak_load_%": 52.00814536340852,
+      "late_departures_%": 0.0,
+      "trips": 7980
+    },
+    "Static peak timetable": {
+      "passengers": 1008576,
+      "mean_wait_min": 7.21840853751932,
+      "p95_wait_min": 14.667080695743124,
+      "left_behind_%": 4.059981597817121,
+      "unserved": 1340,
+      "crowded_trips_%": 11.647869674185465,
+      "mean_peak_load_%": 52.042248478338706,
+      "late_departures_%": 6.265664160401002,
+      "trips": 7980
+    },
+    "Seasonal-naive driven": {
+      "passengers": 1008576,
+      "mean_wait_min": 6.511081062238815,
+      "p95_wait_min": 15.637861661640505,
+      "left_behind_%": 2.209154292785075,
+      "unserved": 2111,
+      "crowded_trips_%": 7.87593984962406,
+      "mean_peak_load_%": 52.05254206945936,
+      "late_departures_%": 6.5664160401002505,
+      "trips": 7980
+    },
+    "LightGBM driven": {
+      "passengers": 1008576,
+      "mean_wait_min": 6.289561933228548,
+      "p95_wait_min": 14.988196121671546,
+      "left_behind_%": 1.7469184275652008,
+      "unserved": 708,
+      "crowded_trips_%": 6.8922305764411025,
+      "mean_peak_load_%": 52.201217329036886,
+      "late_departures_%": 6.954887218045112,
+      "trips": 7980
+    },
+    "STGCN driven": {
+      "passengers": 1008576,
+      "mean_wait_min": 6.324265455029356,
+      "p95_wait_min": 15.240523084057871,
+      "left_behind_%": 1.760105336633035,
+      "unserved": 557,
+      "crowded_trips_%": 6.917293233082707,
+      "mean_peak_load_%": 52.20784103114931,
+      "late_departures_%": 7.305764411027568,
+      "trips": 7980
+    },
+    "Oracle (perfect forecast)": {
+      "passengers": 1008576,
+      "mean_wait_min": 6.299810236526454,
+      "p95_wait_min": 15.307687659250837,
+      "left_behind_%": 1.7061679040548259,
+      "unserved": 634,
+      "crowded_trips_%": 6.723057644110275,
+      "mean_peak_load_%": 52.21464375223774,
+      "late_departures_%": 7.293233082706767,
+      "trips": 7980
+    }
+  },
+  "simulation_by_daytype": {
+    "weekday": {
+      "Uniform timetable": {
+        "passengers": 677648,
+        "mean_wait_min": 11.870966381567559,
+        "p95_wait_min": 52.08515289689824,
+        "left_behind_%": 12.378550515902061,
+        "unserved": 498,
+        "crowded_trips_%": 24.561403508771928,
+        "mean_peak_load_%": 52.863342566943686,
+        "late_departures_%": 0.0,
+        "trips": 5415
+      },
+      "Static peak timetable": {
+        "passengers": 677648,
+        "mean_wait_min": 7.536551741312796,
+        "p95_wait_min": 15.733961306431,
+        "left_behind_%": 5.576493990980568,
+        "unserved": 906,
+        "crowded_trips_%": 15.161588180978763,
+        "mean_peak_load_%": 52.913599788946044,
+        "late_departures_%": 9.233610341643583,
+        "trips": 5415
+      },
+      "Seasonal-naive driven": {
+        "passengers": 677648,
+        "mean_wait_min": 6.587418332655687,
+        "p95_wait_min": 15.850117186080046,
+        "left_behind_%": 2.744492715982339,
+        "unserved": 1406,
+        "crowded_trips_%": 10.341643582640812,
+        "mean_peak_load_%": 52.931671283471836,
+        "late_departures_%": 9.6398891966759,
+        "trips": 5415
+      },
+      "LightGBM driven": {
+        "passengers": 677648,
+        "mean_wait_min": 6.350434919541245,
+        "p95_wait_min": 15.209108659388516,
+        "left_behind_%": 2.2485125020659695,
+        "unserved": 393,
+        "crowded_trips_%": 9.630655586334257,
+        "mean_peak_load_%": 53.07980477509564,
+        "late_departures_%": 10.249307479224377,
+        "trips": 5415
+      },
+      "STGCN driven": {
+        "passengers": 677648,
+        "mean_wait_min": 6.407271483213517,
+        "p95_wait_min": 15.616186717155614,
+        "left_behind_%": 2.2682867801572497,
+        "unserved": 394,
+        "crowded_trips_%": 9.722991689750693,
+        "mean_peak_load_%": 53.08099195356814,
+        "late_departures_%": 10.766389658356418,
+        "trips": 5415
+      },
+      "Oracle (perfect forecast)": {
+        "passengers": 677648,
+        "mean_wait_min": 6.369515393390277,
+        "p95_wait_min": 15.58721069991552,
+        "left_behind_%": 2.190222652468538,
+        "unserved": 394,
+        "crowded_trips_%": 9.390581717451523,
+        "mean_peak_load_%": 53.08376203667062,
+        "late_departures_%": 10.747922437673129,
+        "trips": 5415
+      }
+    },
+    "offday": {
+      "Uniform timetable": {
+        "passengers": 330928,
+        "mean_wait_min": 6.56695686813469,
+        "p95_wait_min": 11.82376472695135,
+        "left_behind_%": 0.954588309239472,
+        "unserved": 434,
+        "crowded_trips_%": 4.230019493177388,
+        "mean_peak_load_%": 50.20272904483431,
+        "late_departures_%": 0.0,
+        "trips": 2565
+      },
+      "Static peak timetable": {
+        "passengers": 330928,
+        "mean_wait_min": 6.56695686813469,
+        "p95_wait_min": 11.82376472695135,
+        "left_behind_%": 0.954588309239472,
+        "unserved": 434,
+        "crowded_trips_%": 4.230019493177388,
+        "mean_peak_load_%": 50.20272904483431,
+        "late_departures_%": 0.0,
+        "trips": 2565
+      },
+      "Seasonal-naive driven": {
+        "passengers": 330928,
+        "mean_wait_min": 6.35475497828571,
+        "p95_wait_min": 15.146822943938863,
+        "left_behind_%": 1.1129309094425373,
+        "unserved": 705,
+        "crowded_trips_%": 2.6705653021442495,
+        "mean_peak_load_%": 50.19660261765524,
+        "late_departures_%": 0.07797270955165692,
+        "trips": 2565
+      },
+      "LightGBM driven": {
+        "passengers": 330928,
+        "mean_wait_min": 6.164864675875673,
+        "p95_wait_min": 14.455525271154007,
+        "left_behind_%": 0.7197940337475222,
+        "unserved": 315,
+        "crowded_trips_%": 1.1111111111111112,
+        "mean_peak_load_%": 50.34642160957951,
+        "late_departures_%": 0.0,
+        "trips": 2565
+      },
+      "STGCN driven": {
+        "passengers": 330928,
+        "mean_wait_min": 6.154307434646804,
+        "p95_wait_min": 14.24238801295546,
+        "left_behind_%": 0.7194918532127834,
+        "unserved": 163,
+        "crowded_trips_%": 0.9941520467836258,
+        "mean_peak_load_%": 50.36452241715399,
+        "late_departures_%": 0.0,
+        "trips": 2565
+      },
+      "Oracle (perfect forecast)": {
+        "passengers": 330928,
+        "mean_wait_min": 6.1570530263868335,
+        "p95_wait_min": 14.619568251753725,
+        "left_behind_%": 0.7149591451917033,
+        "unserved": 240,
+        "crowded_trips_%": 1.091617933723197,
+        "mean_peak_load_%": 50.37983848510164,
+        "late_departures_%": 0.0,
+        "trips": 2565
+      }
+    }
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "train": 0.16960066009093733,
+      "val": 0.16688843071460724
+    },
+    {
+      "epoch": 2,
+      "train": 0.13093078574713538,
+      "val": 0.1672925353050232
+    },
+    {
+      "epoch": 3,
+      "train": 0.12549139493528536,
+      "val": 0.153457909822464
+    },
+    {
+      "epoch": 4,
+      "train": 0.12131787924205556,
+      "val": 0.149846151471138
+    },
+    {
+      "epoch": 5,
+      "train": 0.11824796129675473,
+      "val": 0.14764341711997986
+    },
+    {
+      "epoch": 6,
+      "train": 0.11580273125539808,
+      "val": 0.14526888728141785
+    },
+    {
+      "epoch": 7,
+      "train": 0.11441599610535537,
+      "val": 0.14242511987686157
+    },
+    {
+      "epoch": 8,
+      "train": 0.11294317420791178,
+      "val": 0.14257873594760895
+    },
+    {
+      "epoch": 9,
+      "train": 0.11149262856034671,
+      "val": 0.1417287290096283
+    },
+    {
+      "epoch": 10,
+      "train": 0.11065504163065377,
+      "val": 0.1410529464483261
+    },
+    {
+      "epoch": 11,
+      "train": 0.10975645438713186,
+      "val": 0.1394168883562088
+    },
+    {
+      "epoch": 12,
+      "train": 0.10902783789617174,
+      "val": 0.1408880054950714
+    },
+    {
+      "epoch": 13,
+      "train": 0.10821435611475916,
+      "val": 0.1371045857667923
+    },
+    {
+      "epoch": 14,
+      "train": 0.1070327196708497,
+      "val": 0.13650429248809814
+    },
+    {
+      "epoch": 15,
+      "train": 0.10624351779765942,
+      "val": 0.13603152334690094
+    },
+    {
+      "epoch": 16,
+      "train": 0.10550252742627088,
+      "val": 0.1352025270462036
+    },
+    {
+      "epoch": 17,
+      "train": 0.1047444459708298,
+      "val": 0.13531571626663208
+    },
+    {
+      "epoch": 18,
+      "train": 0.10418574884533882,
+      "val": 0.13382898271083832
+    },
+    {
+      "epoch": 19,
+      "train": 0.10344232717419372,
+      "val": 0.13376259803771973
+    },
+    {
+      "epoch": 20,
+      "train": 0.10293213760151583,
+      "val": 0.1326238512992859
+    },
+    {
+      "epoch": 21,
+      "train": 0.10248611472985324,
+      "val": 0.1326860934495926
+    },
+    {
+      "epoch": 22,
+      "train": 0.10198344323126708,
+      "val": 0.13245123624801636
+    },
+    {
+      "epoch": 23,
+      "train": 0.10175518516231985,
+      "val": 0.1325543224811554
+    },
+    {
+      "epoch": 24,
+      "train": 0.10139285937389907,
+      "val": 0.1318991333246231
+    },
+    {
+      "epoch": 25,
+      "train": 0.10105617662124775,
+      "val": 0.1315407007932663
+    },
+    {
+      "epoch": 26,
+      "train": 0.10089755167855936,
+      "val": 0.13185593485832214
+    },
+    {
+      "epoch": 27,
+      "train": 0.10061397414435358,
+      "val": 0.13167518377304077
+    },
+    {
+      "epoch": 28,
+      "train": 0.10046187864945215,
+      "val": 0.13135617971420288
+    },
+    {
+      "epoch": 29,
+      "train": 0.1002889931859339,
+      "val": 0.13124892115592957
+    },
+    {
+      "epoch": 30,
+      "train": 0.1001842006602708,
+      "val": 0.13119006156921387
+    },
+    {
+      "epoch": 31,
+      "train": 0.10011142799082924,
+      "val": 0.13113157451152802
+    },
+    {
+      "epoch": 32,
+      "train": 0.1000282614327529,
+      "val": 0.1309378296136856
+    },
+    {
+      "epoch": 33,
+      "train": 0.09993671395761125,
+      "val": 0.13090577721595764
+    },
+    {
+      "epoch": 34,
+      "train": 0.09987770798890029,
+      "val": 0.13087688386440277
+    },
+    {
+      "epoch": 35,
+      "train": 0.09981370333801298,
+      "val": 0.13074934482574463
+    },
+    {
+      "epoch": 36,
+      "train": 0.09977382542017628,
+      "val": 0.13078981637954712
+    },
+    {
+      "epoch": 37,
+      "train": 0.0997807948904879,
+      "val": 0.130765900015831
+    },
+    {
+      "epoch": 38,
+      "train": 0.09977839898098917,
+      "val": 0.13077802956104279
+    },
+    {
+      "epoch": 39,
+      "train": 0.09974461947293843,
+      "val": 0.1307617574930191
+    },
+    {
+      "epoch": 40,
+      "train": 0.09975986960617934,
+      "val": 0.1307576596736908
+    }
+  ],
+  "events": [
+    {
+      "day": 1,
+      "date": "2025-01-07",
+      "end_slot": 87,
+      "size": 597.4229783686474
+    },
+    {
+      "day": 5,
+      "date": "2025-01-11",
+      "end_slot": 87,
+      "size": 753.1213093435955
+    },
+    {
+      "day": 12,
+      "date": "2025-01-18",
+      "end_slot": 91,
+      "size": 415.92532894692704
+    },
+    {
+      "day": 18,
+      "date": "2025-01-24",
+      "end_slot": 84,
+      "size": 669.2236162755523
+    },
+    {
+      "day": 23,
+      "date": "2025-01-29",
+      "end_slot": 91,
+      "size": 995.5444420645301
+    },
+    {
+      "day": 33,
+      "date": "2025-02-08",
+      "end_slot": 84,
+      "size": 588.5306178188969
+    },
+    {
+      "day": 34,
+      "date": "2025-02-09",
+      "end_slot": 88,
+      "size": 809.4413177204079
+    },
+    {
+      "day": 40,
+      "date": "2025-02-15",
+      "end_slot": 89,
+      "size": 714.4591449585524
+    },
+    {
+      "day": 44,
+      "date": "2025-02-19",
+      "end_slot": 87,
+      "size": 883.3563440187004
+    },
+    {
+      "day": 48,
+      "date": "2025-02-23",
+      "end_slot": 91,
+      "size": 488.9905324556724
+    },
+    {
+      "day": 52,
+      "date": "2025-02-27",
+      "end_slot": 91,
+      "size": 583.0577430270633
+    },
+    {
+      "day": 85,
+      "date": "2025-04-01",
+      "end_slot": 85,
+      "size": 583.8410910157439
+    },
+    {
+      "day": 88,
+      "date": "2025-04-04",
+      "end_slot": 84,
+      "size": 1002.5750036833487
+    },
+    {
+      "day": 89,
+      "date": "2025-04-05",
+      "end_slot": 85,
+      "size": 946.6925555154877
+    },
+    {
+      "day": 90,
+      "date": "2025-04-06",
+      "end_slot": 85,
+      "size": 580.013772972669
+    },
+    {
+      "day": 93,
+      "date": "2025-04-09",
+      "end_slot": 90,
+      "size": 473.1144356272502
+    },
+    {
+      "day": 96,
+      "date": "2025-04-12",
+      "end_slot": 89,
+      "size": 577.6920215019081
+    },
+    {
+      "day": 100,
+      "date": "2025-04-16",
+      "end_slot": 85,
+      "size": 781.0044224099121
+    },
+    {
+      "day": 116,
+      "date": "2025-05-02",
+      "end_slot": 86,
+      "size": 1087.0536793461233
+    },
+    {
+      "day": 117,
+      "date": "2025-05-03",
+      "end_slot": 91,
+      "size": 769.4592541151235
+    },
+    {
+      "day": 119,
+      "date": "2025-05-05",
+      "end_slot": 91,
+      "size": 520.3721113411531
+    },
+    {
+      "day": 124,
+      "date": "2025-05-10",
+      "end_slot": 90,
+      "size": 774.7205033865581
+    },
+    {
+      "day": 130,
+      "date": "2025-05-16",
+      "end_slot": 89,
+      "size": 1015.3333109813908
+    },
+    {
+      "day": 131,
+      "date": "2025-05-17",
+      "end_slot": 89,
+      "size": 774.2197124423371
+    }
+  ],
+  "runtime_s": 1097.4496130943298
+}
