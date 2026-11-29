@@ -133,7 +133,7 @@ between stops within 1.2 km of each other (walking transfers).
 ## 4. Run it
 
 ```bash
-git clone <this repo> && cd transit-demand-twin
+git clone https://github.com/jawherkhalifa-drugit/transit-demand-twin.git && cd transit-demand-twin
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"          # on macOS also: brew install libomp  (needed by LightGBM)
 
